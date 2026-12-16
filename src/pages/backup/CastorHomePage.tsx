@@ -6,7 +6,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { usePageSEO } from '../../hooks/usePageSEO';
-import { BACKUP_ORIGIN, HUB_ORIGIN, useBackupPath } from '../../lib/routing';
+import { BACKUP_ORIGIN, useBackupPath } from '../../lib/routing';
 
 type DemoTab = 'onboard' | 'cat' | 'scan' | 'schedule';
 
@@ -91,7 +91,7 @@ export const CastorHomePage: React.FC = () => {
     author: {
       '@type': 'Organization',
       name: 'Castor Labs',
-      url: HUB_ORIGIN,
+      url: BACKUP_ORIGIN,
     },
   }), []);
 

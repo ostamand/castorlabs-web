@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ExternalLink } from 'lucide-react';
-import { HUB_ORIGIN, useBackupPath } from '../../lib/routing';
+import { useBackupPath } from '../../lib/routing';
 import './castor.css';
 
 interface CastorLayoutProps {
@@ -40,25 +40,11 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
       {/* Header */}
       <header className="castor-header">
         <div className="castor-container castor-header-inner">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <Link to={homePath} className="castor-brand">
-              <span className="castor-logo-badge">🦫</span>
-              <span>CASTOR</span>
-              <span className="castor-version-pill">backup</span>
-            </Link>
-            <a
-              href={HUB_ORIGIN}
-              style={{
-                fontSize: '0.78rem',
-                color: 'var(--c-text-muted)',
-                borderLeft: '1px solid var(--c-border)',
-                paddingLeft: '12px',
-              }}
-              title="Castor Labs"
-            >
-              by Castor Labs
-            </a>
-          </div>
+          <Link to={homePath} className="castor-brand">
+            <span className="castor-logo-badge">🦫</span>
+            <span>CASTOR</span>
+            <span className="castor-version-pill">backup</span>
+          </Link>
 
           <nav className="castor-nav">
             <Link
@@ -110,12 +96,9 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700 }}>
               <span>🦫 Castor Archiver</span>
               <span style={{ opacity: 0.4 }}>·</span>
-              <a
-                href={HUB_ORIGIN}
-                style={{ fontSize: '0.85rem', color: 'var(--c-text-muted)' }}
-              >
+              <span style={{ fontSize: '0.85rem', color: 'var(--c-text-muted)' }}>
                 Castor Labs
-              </a>
+              </span>
             </div>
             <p style={{ fontSize: '0.82rem', color: 'var(--c-text-muted)' }}>
               Effortless, encrypted developer cold storage. MIT Licensed.

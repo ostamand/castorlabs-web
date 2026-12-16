@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Shield } from 'lucide-react';
 import { usePageSEO } from '../../hooks/usePageSEO';
-import { BACKUP_ORIGIN, HUB_ORIGIN, useBackupPath } from '../../lib/routing';
+import { BACKUP_ORIGIN, useBackupPath } from '../../lib/routing';
 
 export const CastorPrivacyPage: React.FC = () => {
   const p = useBackupPath();
@@ -208,11 +208,6 @@ export const CastorPrivacyPage: React.FC = () => {
             Product Website:{' '}
             <a href={BACKUP_ORIGIN} style={{ color: 'var(--c-accent)' }}>
               {BACKUP_ORIGIN}
-            </a>
-            <br />
-            Castor Labs:{' '}
-            <a href={HUB_ORIGIN} style={{ color: 'var(--c-accent)' }}>
-              {HUB_ORIGIN}
             </a>
             <br />
             Source Repository:{' '}

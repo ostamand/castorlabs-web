@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
 import { usePageSEO } from '../../hooks/usePageSEO';
-import { BACKUP_ORIGIN, HUB_ORIGIN, useBackupPath } from '../../lib/routing';
+import { BACKUP_ORIGIN, useBackupPath } from '../../lib/routing';
 import {
   Copy,
   Check,
@@ -134,7 +134,7 @@ export const CastorInstructionsPage: React.FC = () => {
     author: {
       '@type': 'Organization',
       name: 'Castor Labs',
-      url: HUB_ORIGIN,
+      url: BACKUP_ORIGIN,
     },
   }), [currentArticle]);
 
