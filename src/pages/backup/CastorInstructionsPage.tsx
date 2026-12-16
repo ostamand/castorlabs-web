@@ -19,6 +19,7 @@ import {
   Layers,
   Clock,
   Laptop,
+  ChevronDown,
 } from 'lucide-react';
 
 interface CodeSnippetProps {
@@ -119,6 +120,7 @@ export const CastorInstructionsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeDocId = searchParams.get('doc') || 'quickstart';
   const [gcsTab, setGcsTab] = useState<'cli' | 'console'>('cli');
+  const [mobileDocsOpen, setMobileDocsOpen] = useState(false);
 
   const currentIndex = ARTICLES.findIndex((a) => a.id === activeDocId);
   const currentArticle = ARTICLES[currentIndex] || ARTICLES[0];
@@ -147,6 +149,7 @@ export const CastorInstructionsPage: React.FC = () => {
 
   const selectArticle = (id: string) => {
     setSearchParams({ doc: id });
+    setMobileDocsOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -161,8 +164,42 @@ export const CastorInstructionsPage: React.FC = () => {
     <div className="castor-docs-layout">
       {/* Left Navigation Sidebar */}
       <aside className="castor-docs-sidebar">
+        <div className="castor-docs-mobile-bar">
+          <Link
+            to={p('/')}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              color: 'var(--c-text-muted)',
+              fontSize: '0.84rem',
+              textDecoration: 'none',
+            }}
+          >
+            <ArrowLeft size={14} />
+            <span>Overview</span>
+          </Link>
+          <button
+            type="button"
+            className="castor-docs-mobile-toggle"
+            onClick={() => setMobileDocsOpen((open) => !open)}
+            aria-expanded={mobileDocsOpen}
+          >
+            <span>Topics: {currentArticle.title}</span>
+            <ChevronDown
+              size={15}
+              style={{
+                transform: mobileDocsOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                transition: 'transform 150ms ease',
+                flexShrink: 0,
+              }}
+            />
+          </button>
+        </div>
+
         <Link
           to={p('/')}
+          className="castor-docs-back-desktop"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
@@ -177,28 +214,30 @@ export const CastorInstructionsPage: React.FC = () => {
           <span>Back to Overview</span>
         </Link>
 
-        {groups.map((group) => (
-          <div key={group} className="castor-docs-group">
-            <div className="castor-docs-group-title">{group}</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-              {ARTICLES.filter((a) => a.group === group).map((item) => {
-                const Icon = item.icon;
-                const isActive = item.id === activeDocId;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => selectArticle(item.id)}
-                    className={`castor-docs-nav-item ${isActive ? 'active' : ''}`}
-                  >
-                    <Icon size={16} />
-                    <span>{item.title}</span>
-                  </button>
-                );
-              })}
+        <div className={`castor-docs-nav-groups ${mobileDocsOpen ? 'is-open' : ''}`}>
+          {groups.map((group) => (
+            <div key={group} className="castor-docs-group">
+              <div className="castor-docs-group-title">{group}</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                {ARTICLES.filter((a) => a.group === group).map((item) => {
+                  const Icon = item.icon;
+                  const isActive = item.id === activeDocId;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => selectArticle(item.id)}
+                      className={`castor-docs-nav-item ${isActive ? 'active' : ''}`}
+                    >
+                      <Icon size={16} />
+                      <span>{item.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </aside>
 
       {/* Main Documentation Viewer */}

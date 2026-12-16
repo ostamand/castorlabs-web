@@ -385,7 +385,7 @@ export const CastorHomePage: React.FC = () => {
             </p>
           </div>
 
-          <div className="castor-contrast-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '32px 40px' }}>
+          <div className="castor-contrast-grid">
             <div className="castor-contrast-item">
               <div className="castor-contrast-name">💰 Use Storage You Already Own</div>
               <div className="castor-contrast-desc">

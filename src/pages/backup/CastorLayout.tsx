@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, Menu, X } from 'lucide-react';
 import { useBackupPath } from '../../lib/routing';
 import './castor.css';
 
@@ -27,6 +27,7 @@ const GithubIcon: React.FC<{ size?: number }> = ({ size = 15 }) => (
 export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
   const location = useLocation();
   const p = useBackupPath();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const homePath = p('/');
   const instructionsPath = p('/instructions');
@@ -34,6 +35,10 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
   const omarchyPath = p('/omarchy');
   const privacyPath = p('/privacy');
   const termsPath = p('/terms');
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [location.pathname, location.search]);
 
   return (
     <div className="castor-root">
@@ -46,7 +51,7 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
             <span className="castor-version-pill">backup</span>
           </Link>
 
-          <nav className="castor-nav">
+          <nav className="castor-nav" aria-label="Primary navigation">
             <Link
               to={homePath}
               className={`castor-nav-link ${location.pathname === homePath ? 'active' : ''}`}
@@ -83,7 +88,72 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
               <ExternalLink size={12} style={{ opacity: 0.6 }} />
             </a>
           </nav>
+
+          <button
+            type="button"
+            className="castor-mobile-menu-btn"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
+
+        {mobileMenuOpen && (
+          <nav className="castor-mobile-drawer" aria-label="Mobile navigation">
+            <div className="castor-container castor-mobile-drawer-inner">
+              <Link
+                to={homePath}
+                className={`castor-mobile-nav-link ${location.pathname === homePath ? 'active' : ''}`}
+              >
+                Overview
+              </Link>
+              <Link
+                to={instructionsPath}
+                className={`castor-mobile-nav-link ${location.pathname === instructionsPath ? 'active' : ''}`}
+              >
+                Instructions
+              </Link>
+              <Link
+                to={faqPath}
+                className={`castor-mobile-nav-link ${location.pathname === faqPath ? 'active' : ''}`}
+              >
+                FAQ
+              </Link>
+              <Link
+                to={omarchyPath}
+                className={`castor-mobile-nav-link ${location.pathname === omarchyPath ? 'active' : ''}`}
+              >
+                Omarchy Plugin
+              </Link>
+              <div className="castor-mobile-drawer-divider" />
+              <Link
+                to={privacyPath}
+                className={`castor-mobile-nav-link ${location.pathname === privacyPath ? 'active' : ''}`}
+              >
+                Privacy Policy
+              </Link>
+              <Link
+                to={termsPath}
+                className={`castor-mobile-nav-link ${location.pathname === termsPath ? 'active' : ''}`}
+              >
+                Terms of Service
+              </Link>
+              <a
+                href="https://github.com/ostamand/castor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="castor-mobile-nav-link"
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
+              >
+                <GithubIcon size={15} />
+                <span>GitHub Source</span>
+                <ExternalLink size={12} style={{ opacity: 0.6 }} />
+              </a>
+            </div>
+          </nav>
+        )}
       </header>
 
       {/* Main Content */}
