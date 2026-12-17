@@ -46,7 +46,13 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
       <header className="castor-header">
         <div className="castor-container castor-header-inner">
           <Link to={homePath} className="castor-brand">
-            <span className="castor-logo-badge">🦫</span>
+            <img
+              src="/backup/icon.webp"
+              alt="Castor"
+              className="castor-logo-img"
+              width={32}
+              height={32}
+            />
             <span>CASTOR</span>
             <span className="castor-version-pill">backup</span>
           </Link>
@@ -164,7 +170,15 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
         <div className="castor-container castor-footer-inner">
           <div className="castor-footer-brand">
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 700 }}>
-              <span>🦫 Castor Archiver</span>
+              <img
+                src="/backup/icon.webp"
+                alt=""
+                aria-hidden="true"
+                className="castor-footer-logo-img"
+                width={22}
+                height={22}
+              />
+              <span>Castor Archiver</span>
               <span style={{ opacity: 0.4 }}>·</span>
               <span style={{ fontSize: '0.85rem', color: 'var(--c-text-muted)' }}>
                 Castor Labs

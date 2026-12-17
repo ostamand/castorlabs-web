@@ -100,6 +100,32 @@
   line-height: 1;
 }
 
+.castor-logo-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(255, 107, 0, 0.35);
+}
+
+.castor-footer-logo-img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.castor-omarchy-icon-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(255, 107, 0, 0.3);
+}
+
 .castor-version-pill {
   font-family: var(--c-font-mono);
   font-size: 0.72rem;

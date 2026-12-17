@@ -63,7 +63,14 @@ export const CastorOmarchyPage: React.FC = () => {
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
-              <span style={{ fontSize: '1.6rem' }}>🦫</span>
+              <img
+                src="/backup/icon.webp"
+                alt="Castor"
+                className="castor-logo-img"
+                width={40}
+                height={40}
+                style={{ width: '40px', height: '40px' }}
+              />
               <div>
                 <h2 style={{ fontSize: '1.25rem', margin: 0, fontWeight: 700 }}>omarchy-castor</h2>
                 <span style={{ fontSize: '0.8rem', color: 'var(--c-accent)', fontFamily: 'var(--c-font-mono)' }}>
@@ -85,7 +92,7 @@ export const CastorOmarchyPage: React.FC = () => {
                 <strong style={{ color: 'var(--c-text)' }}>Live Drift Tracking</strong>
               </div>
               <p style={{ fontSize: '0.88rem', color: 'var(--c-text-secondary)', margin: 0, lineHeight: 1.5 }}>
-                The beaver icon (<code>🦫</code>) stays subtle when your repositories are synced, lighting up with an amber badge whenever uncommitted changes or unpushed commits are detected.
+                The Castor status bar icon stays subtle when your repositories are synced, lighting up with an amber badge whenever uncommitted changes or unpushed commits are detected.
               </p>
             </div>
 

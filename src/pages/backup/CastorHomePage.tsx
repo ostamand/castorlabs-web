@@ -474,7 +474,13 @@ export const CastorHomePage: React.FC = () => {
         {/* Omarchy Desktop Plugin Banner */}
         <div className="castor-omarchy-banner">
           <div className="castor-omarchy-content">
-            <span className="castor-omarchy-icon">🦫</span>
+            <img
+              src="/backup/icon.webp"
+              alt="Castor"
+              className="castor-omarchy-icon-img"
+              width={44}
+              height={44}
+            />
             <div className="castor-omarchy-text">
               <div className="castor-omarchy-heading">
                 <strong className="castor-omarchy-title">Using Omarchy Linux?</strong>
