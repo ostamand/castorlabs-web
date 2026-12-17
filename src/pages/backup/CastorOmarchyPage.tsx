@@ -24,7 +24,7 @@ export const CastorOmarchyPage: React.FC = () => {
 
   return (
     <article className="castor-article">
-      <div className="castor-container-narrow">
+      <div className="castor-container">
         <Link
           to={p('/')}
           style={{
@@ -85,7 +85,7 @@ export const CastorOmarchyPage: React.FC = () => {
 
           <h2>Key Features</h2>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px', margin: '24px 0 40px' }}>
+          <div className="castor-omarchy-features-grid">
             <div style={{ background: 'var(--c-surface-subtle)', border: '1px solid var(--c-border)', borderRadius: 'var(--c-radius-md)', padding: '20px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px', color: 'var(--c-accent)' }}>
                 <Zap size={18} />
@@ -149,17 +149,62 @@ export const CastorOmarchyPage: React.FC = () => {
           </p>
 
           <div className="castor-terminal">
+            <div className="castor-terminal-bar">
+              <div className="castor-terminal-dots">
+                <div className="castor-terminal-dot" />
+                <div className="castor-terminal-dot" />
+                <div className="castor-terminal-dot" />
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <span>bash</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    copy(
+                      'git clone https://github.com/ostamand/omarchy-castor.git ~/Work/git/omarchy-castor\nmkdir -p ~/.config/omarchy/plugins\nln -sfn ~/Work/git/omarchy-castor ~/.config/omarchy/plugins/castor.archiver\nomarchy-shell shell rescanPlugins\nomarchy plugin enable castor.archiver --section right'
+                    )
+                  }
+                  className="castor-copy-btn"
+                  title="Copy commands"
+                >
+                  {copiedCmd?.startsWith('git clone') ? (
+                    <Check size={14} color="#34d399" />
+                  ) : (
+                    <Copy size={14} />
+                  )}
+                </button>
+              </div>
+            </div>
             <div className="castor-terminal-content">
-              <p><span className="castor-terminal-prompt">#</span> Clone the plugin repository</p>
-              <p><span className="castor-terminal-prompt">$</span> git clone https://github.com/ostamand/omarchy-castor.git ~/Work/git/omarchy-castor</p>
-              <br />
-              <p><span className="castor-terminal-prompt">#</span> Link into your Omarchy plugins directory</p>
-              <p><span className="castor-terminal-prompt">$</span> mkdir -p ~/.config/omarchy/plugins</p>
-              <p><span className="castor-terminal-prompt">$</span> ln -sfn ~/Work/git/omarchy-castor ~/.config/omarchy/plugins/castor.archiver</p>
-              <br />
-              <p><span className="castor-terminal-prompt">#</span> Rescan and enable in the right section of the bar</p>
-              <p><span className="castor-terminal-prompt">$</span> omarchy-shell shell rescanPlugins</p>
-              <p><span className="castor-terminal-prompt">$</span> omarchy plugin enable castor.archiver --section right</p>
+              <div className="castor-terminal-line" style={{ color: 'var(--c-text-muted)', fontStyle: 'italic' }}>
+                # Clone the plugin repository
+              </div>
+              <div className="castor-terminal-line">
+                <span className="castor-terminal-prompt">$</span>
+                <span className="castor-terminal-cmd">git clone https://github.com/ostamand/omarchy-castor.git ~/Work/git/omarchy-castor</span>
+              </div>
+              <div className="castor-terminal-line" style={{ color: 'var(--c-text-muted)', fontStyle: 'italic', marginTop: '12px' }}>
+                # Link into your Omarchy plugins directory
+              </div>
+              <div className="castor-terminal-line">
+                <span className="castor-terminal-prompt">$</span>
+                <span className="castor-terminal-cmd">mkdir -p ~/.config/omarchy/plugins</span>
+              </div>
+              <div className="castor-terminal-line">
+                <span className="castor-terminal-prompt">$</span>
+                <span className="castor-terminal-cmd">ln -sfn ~/Work/git/omarchy-castor ~/.config/omarchy/plugins/castor.archiver</span>
+              </div>
+              <div className="castor-terminal-line" style={{ color: 'var(--c-text-muted)', fontStyle: 'italic', marginTop: '12px' }}>
+                # Rescan and enable in the right section of the bar
+              </div>
+              <div className="castor-terminal-line">
+                <span className="castor-terminal-prompt">$</span>
+                <span className="castor-terminal-cmd">omarchy-shell shell rescanPlugins</span>
+              </div>
+              <div className="castor-terminal-line">
+                <span className="castor-terminal-prompt">$</span>
+                <span className="castor-terminal-cmd">omarchy plugin enable castor.archiver --section right</span>
+              </div>
             </div>
           </div>
 
@@ -217,17 +262,40 @@ export const CastorOmarchyPage: React.FC = () => {
           </p>
 
           <div className="castor-terminal">
+            <div className="castor-terminal-bar">
+              <div className="castor-terminal-dots">
+                <div className="castor-terminal-dot" />
+                <div className="castor-terminal-dot" />
+                <div className="castor-terminal-dot" />
+              </div>
+              <span>bash</span>
+            </div>
             <div className="castor-terminal-content">
-              <p><span className="castor-terminal-prompt">$</span> omarchy-shell shell toggle castor.archiver</p>
-              <br />
-              <p><span className="castor-terminal-prompt">$</span> omarchy-shell castor.archiver status</p>
-              <p style={{ color: 'var(--c-text-muted)' }}>synced · 8 targets · next run in 4h</p>
-              <br />
-              <p><span className="castor-terminal-prompt">$</span> omarchy-shell castor.archiver push</p>
-              <p style={{ color: 'var(--c-text-muted)' }}>Launched streaming push in background...</p>
-              <br />
-              <p><span className="castor-terminal-prompt">$</span> omarchy-shell castor.archiver refresh</p>
-              <p style={{ color: 'var(--c-text-muted)' }}>Status refreshed.</p>
+              <div className="castor-terminal-line">
+                <span className="castor-terminal-prompt">$</span>
+                <span className="castor-terminal-cmd">omarchy-shell shell toggle castor.archiver</span>
+              </div>
+              <div className="castor-terminal-line" style={{ marginTop: '10px' }}>
+                <span className="castor-terminal-prompt">$</span>
+                <span className="castor-terminal-cmd">omarchy-shell castor.archiver status</span>
+              </div>
+              <div className="castor-terminal-line" style={{ color: 'var(--c-text-muted)' }}>
+                synced · 8 targets · next run in 4h
+              </div>
+              <div className="castor-terminal-line" style={{ marginTop: '10px' }}>
+                <span className="castor-terminal-prompt">$</span>
+                <span className="castor-terminal-cmd">omarchy-shell castor.archiver push</span>
+              </div>
+              <div className="castor-terminal-line" style={{ color: 'var(--c-text-muted)' }}>
+                Launched streaming push in background...
+              </div>
+              <div className="castor-terminal-line" style={{ marginTop: '10px' }}>
+                <span className="castor-terminal-prompt">$</span>
+                <span className="castor-terminal-cmd">omarchy-shell castor.archiver refresh</span>
+              </div>
+              <div className="castor-terminal-line" style={{ color: 'var(--c-text-muted)' }}>
+                Status refreshed.
+              </div>
             </div>
           </div>
 

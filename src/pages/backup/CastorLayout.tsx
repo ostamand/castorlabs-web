@@ -32,7 +32,6 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
   const homePath = p('/');
   const instructionsPath = p('/instructions');
   const faqPath = p('/faq');
-  const omarchyPath = p('/omarchy');
   const privacyPath = p('/privacy');
   const termsPath = p('/terms');
 
@@ -74,12 +73,6 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
               className={`castor-nav-link ${location.pathname === faqPath ? 'active' : ''}`}
             >
               FAQ
-            </Link>
-            <Link
-              to={omarchyPath}
-              className={`castor-nav-link ${location.pathname === omarchyPath ? 'active' : ''}`}
-            >
-              Omarchy
             </Link>
             <a
               href="https://github.com/ostamand/castor"
@@ -125,12 +118,6 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
                 className={`castor-mobile-nav-link ${location.pathname === faqPath ? 'active' : ''}`}
               >
                 FAQ
-              </Link>
-              <Link
-                to={omarchyPath}
-                className={`castor-mobile-nav-link ${location.pathname === omarchyPath ? 'active' : ''}`}
-              >
-                Omarchy Plugin
               </Link>
               <div className="castor-mobile-drawer-divider" />
               <Link
@@ -194,9 +181,6 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
             </Link>
             <Link to={faqPath} className="castor-footer-link">
               FAQ
-            </Link>
-            <Link to={omarchyPath} className="castor-footer-link">
-              Omarchy Plugin
             </Link>
             <Link to={privacyPath} className="castor-footer-link">
               Privacy Policy

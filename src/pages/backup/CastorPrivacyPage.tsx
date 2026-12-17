@@ -38,7 +38,7 @@ export const CastorPrivacyPage: React.FC = () => {
           </div>
           <h1 className="castor-article-title">Privacy Policy for Castor</h1>
           <p className="castor-article-meta">
-            Effective Date: December 16, 2026 · Castor Labs ({BACKUP_ORIGIN.replace('https://', '')}) · Maintained by Olivier St-Amand
+            Effective Date: December 16, 2026 · Castor Labs ({BACKUP_ORIGIN.replace('https://', '')})
           </p>
         </header>
 
@@ -64,14 +64,14 @@ export const CastorPrivacyPage: React.FC = () => {
 
           <h2>1. Introduction</h2>
           <p>
-            Castor (&ldquo;the Software&rdquo;) is an open-source, client-side cold-storage archiver developed by Castor Labs and maintained by Olivier St-Amand (&ldquo;the Developer&rdquo;, &ldquo;we&rdquo;, &ldquo;our&rdquo;). Castor is designed with a strict zero-knowledge, local-first architecture. This Privacy Policy discloses how Castor interacts with your local data, storage providers, and third-party APIs including Google Drive, Google Cloud Storage, and Dropbox.
+            Castor (&ldquo;the Software&rdquo;) is an open-source, client-side backup archiver developed and maintained by Castor Labs (&ldquo;we&rdquo;, &ldquo;our&rdquo;). Castor is designed with a strict zero-knowledge, local-first architecture. This Privacy Policy discloses how Castor interacts with your local data, storage providers, and third-party APIs including Google Drive, Google Cloud Storage, and Dropbox.
           </p>
 
           <h2>2. Information We Do Not Collect (Zero Telemetry)</h2>
           <p>Castor is engineered to respect your absolute privacy:</p>
           <ul>
             <li>
-              <strong>No Analytics or Telemetry:</strong> Castor contains zero tracking code, zero analytics SDKs, and sends zero diagnostic telemetry to Castor Labs, the Developer, or any third-party servers.
+              <strong>No Analytics or Telemetry:</strong> Castor contains zero tracking code, zero analytics SDKs, and sends zero diagnostic telemetry to Castor Labs or any third-party servers.
             </li>
             <li>
               <strong>No Centralized Servers or Proxies:</strong> We do not operate centralized backend servers, user databases, or intermediary upload proxies. All network traffic goes directly from your local machine to your chosen storage provider.
@@ -194,29 +194,34 @@ export const CastorPrivacyPage: React.FC = () => {
           <p>
             For questions, privacy requests, or security disclosures regarding Castor or this Privacy Policy, please contact:
           </p>
-          <p>
-            <strong>Olivier St-Amand · Castor Labs</strong>
-            <br />
-            Email:{' '}
-            <a href="mailto:olivier@ostamand.com" style={{ color: 'var(--c-accent)' }}>
-              olivier@ostamand.com
-            </a>
-            <br />
-            Product Website:{' '}
-            <a href={BACKUP_ORIGIN} style={{ color: 'var(--c-accent)' }}>
-              {BACKUP_ORIGIN}
-            </a>
-            <br />
-            Source Repository:{' '}
-            <a
-              href="https://github.com/ostamand/castor"
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ color: 'var(--c-accent)' }}
-            >
-              https://github.com/ostamand/castor
-            </a>
-          </p>
+          <ul>
+            <li>
+              <strong>Organization:</strong> Castor Labs
+            </li>
+            <li>
+              <strong>Email:</strong>{' '}
+              <a href="mailto:support@castorlabs.app" style={{ color: 'var(--c-accent)' }}>
+                support@castorlabs.app
+              </a>
+            </li>
+            <li>
+              <strong>Product Website:</strong>{' '}
+              <a href={BACKUP_ORIGIN} style={{ color: 'var(--c-accent)' }}>
+                {BACKUP_ORIGIN}
+              </a>
+            </li>
+            <li>
+              <strong>Source Repository:</strong>{' '}
+              <a
+                href="https://github.com/ostamand/castor"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: 'var(--c-accent)' }}
+              >
+                https://github.com/ostamand/castor
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
     </article>

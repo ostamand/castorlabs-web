@@ -4,13 +4,13 @@ Product website, documentation, and OAuth legal pages for **Castor** (the encryp
 
 ## Routes
 
-- `/` — Product overview & interactive demos
-- `/instructions` — Setup & CLI guide
-- `/faq` — Frequently asked questions
-- `/omarchy` — Omarchy Linux status bar plugin
-- `/privacy` — Privacy Policy (Google Drive `drive.file`, GCS, Dropbox App Folder OAuth)
-- `/terms` — Terms of Service (MIT License)
-- `/install.sh` & `/restore.sh` — Direct install & standalone restore scripts
+- `/`: Product overview & interactive demos
+- `/instructions`: Setup & CLI guide
+- `/faq`: Frequently asked questions
+- `/omarchy`: Omarchy Linux status bar plugin
+- `/privacy`: Privacy Policy (Google Drive `drive.file`, GCS, Dropbox App Folder OAuth)
+- `/terms`: Terms of Service (MIT License)
+- `/install.sh` & `/restore.sh`: Direct install & standalone restore scripts
 
 ## Local Development
 

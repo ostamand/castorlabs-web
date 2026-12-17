@@ -24,9 +24,9 @@ interface DemoItem {
 const DEMOS: DemoItem[] = [
   {
     id: 'onboard',
-    tabLabel: '1. Multi-Cloud Broadcast',
-    title: 'Multi-Cloud Broadcast',
-    subtitle: 'Initialize client-side Age encryption, pair storage destinations without friction, and stream git repositories simultaneously to cloud and local vaults with zero intermediate disk staging.',
+    tabLabel: '1. Setup & First Backup',
+    title: 'Set up once, back up everywhere',
+    subtitle: 'Generate your Age encryption key, connect local or cloud storage, and stream encrypted backups to every destination at once.',
     command: 'castor push',
     mp4: '/backup/demos/demo-1-onboard.mp4',
     webm: '/backup/demos/demo-1-onboard.webm',
@@ -34,9 +34,9 @@ const DEMOS: DemoItem[] = [
   },
   {
     id: 'cat',
-    tabLabel: '2. Pluck Secret (In-Memory)',
-    title: 'Pluck Secret (In-Memory)',
-    subtitle: 'Extract credentials from remote .env files directly into stdout or Unix pipes in milliseconds without downloading the archive or touching local disk.',
+    tabLabel: '2. Grab a Single File',
+    title: 'Read any file without downloading the backup',
+    subtitle: 'Need a key from an old .env file? Decrypt and print a single file straight to your terminal in milliseconds, with no full download required.',
     command: 'castor cat api-backend .env | grep STRIPE_SECRET_KEY',
     mp4: '/backup/demos/demo-2-cat-secret.mp4',
     webm: '/backup/demos/demo-2-cat-secret.webm',
@@ -44,9 +44,9 @@ const DEMOS: DemoItem[] = [
   },
   {
     id: 'scan',
-    tabLabel: '3. Workspace Discovery',
-    title: 'Workspace Discovery',
-    subtitle: 'Auto-discover repositories across your entire directory tree, filter out gigabytes of disposable build junk (node_modules, .venv, target/), and push concurrently with multi-worker concurrency.',
+    tabLabel: '3. Scan All Repos',
+    title: 'Add every repo in a folder, skip the junk',
+    subtitle: 'Point Castor at your projects folder to find every Git repo automatically, skip node_modules, .venv, and target/, and back them all up in parallel.',
     command: 'castor add ~/Work --scan',
     mp4: '/backup/demos/demo-3-scan-push.mp4',
     webm: '/backup/demos/demo-3-scan-push.webm',
@@ -54,9 +54,9 @@ const DEMOS: DemoItem[] = [
   },
   {
     id: 'schedule',
-    tabLabel: '4. Automated Schedule & History',
-    title: 'Automated Schedule & History',
-    subtitle: 'Enable automated backups in seconds with native Linux systemd user timers (daily at 3 AM, AC power only, idle I/O priority) and inspect execution metrics with full audit history.',
+    tabLabel: '4. Automatic Backups',
+    title: 'Run automatically on a schedule',
+    subtitle: 'Turn on daily background backups with a native Linux systemd timer (3 AM on AC power, zero idle RAM) and view past run history anytime.',
     command: 'castor schedule on',
     mp4: '/backup/demos/demo-4-schedule.mp4',
     webm: '/backup/demos/demo-4-schedule.webm',
@@ -98,7 +98,7 @@ export const CastorHomePage: React.FC = () => {
   usePageSEO({
     title: 'Castor · Effortless, Private Backups to the Storage You Already Own',
     description:
-      'Stream encrypted backups of your files, directories, and Git repositories directly to Google Drive, GCS, Dropbox, or local NAS—or all of them at the same time. Age encrypted, lightning-fast, and completely daemon-free.',
+      'Stream encrypted backups of your files, directories, and Git repositories directly to Google Drive, GCS, Dropbox, or local NAS, or all of them at the same time. Age encrypted, lightning-fast, and completely daemon-free.',
     canonicalUrl: BACKUP_ORIGIN,
     jsonLd: castorJsonLd,
   });
@@ -126,8 +126,8 @@ export const CastorHomePage: React.FC = () => {
                 src="/backup/title-hero.webp"
                 alt="Effortless, Private Backups to the Storage You Already Own"
                 className="castor-hero-title-img"
-                width={1080}
-                height={366}
+                width={1400}
+                height={425}
               />
               <h1 className="castor-sr-only">
                 Effortless, Private Backups to the Storage You Already Own
@@ -138,7 +138,7 @@ export const CastorHomePage: React.FC = () => {
                 <strong className="castor-lead-dest">Google Drive</strong>,{' '}
                 <strong className="castor-lead-dest">GCS</strong>,{' '}
                 <strong className="castor-lead-dest">Dropbox</strong>, or your{' '}
-                <strong className="castor-lead-dest">home drive</strong>—or all of them at the same time.
+                <strong className="castor-lead-dest">home drive</strong>, or all of them at the same time.
               </p>
 
               <div className="castor-hero-actions">
@@ -201,13 +201,13 @@ export const CastorHomePage: React.FC = () => {
                 src="/backup/title-action.webp"
                 alt="Watch Castor in Action"
                 className="castor-action-title-img"
-                width={878}
-                height={96}
+                width={1400}
+                height={160}
               />
               <h2 className="castor-sr-only">Watch Castor in Action</h2>
             </div>
             <p className="castor-terminal-subtitle">
-              Zero intermediate disk staging. Switch between the interactive recordings below to see Castor in action — from multi-cloud broadcast and zero-download secret recovery to workspace auto-discovery and automated systemd scheduling.
+              Real terminal recordings showing how to set up Castor, grab a single file from a remote backup, scan a folder of repos, or run automatic daily backups.
             </p>
           </div>
 
@@ -274,8 +274,8 @@ export const CastorHomePage: React.FC = () => {
               src="/backup/title-one-command.webp"
               alt="One Command for Everything"
               className="castor-one-command-title-img"
-              width={912}
-              height={97}
+              width={1400}
+              height={135}
             />
             <h2 className="castor-sr-only">One Command for Everything</h2>
           </div>
@@ -311,7 +311,7 @@ export const CastorHomePage: React.FC = () => {
           <div className="castor-command-step">
             <div className="castor-command-header">
               <span className="castor-step-badge">02</span>
-              <h3 className="castor-command-title">Use your storage — or do them all</h3>
+              <h3 className="castor-command-title">Use your storage, or use them all</h3>
             </div>
             <div className="castor-code-pill">
               <div>
@@ -327,7 +327,7 @@ export const CastorHomePage: React.FC = () => {
               </button>
             </div>
             <p className="castor-command-desc">
-              Back up directly to your idle Google Drive (2–5 TB), Dropbox App Folder, cheap GCS Archive ($0.0012/GB), or local NAS—or mirror to all of them at once with zero new subscriptions.
+              Back up directly to your idle Google Drive (2–5 TB), Dropbox App Folder, cheap GCS Archive ($0.0012/GB), or local NAS, or mirror to all of them at once with zero new subscriptions.
             </p>
           </div>
 
@@ -373,7 +373,7 @@ export const CastorHomePage: React.FC = () => {
               </button>
             </div>
             <p className="castor-command-desc">
-              Decrypts and pipes any individual file straight to stdout in milliseconds—no downloading multi-gigabyte cloud archives.
+              Decrypts and pipes any individual file straight to stdout in milliseconds without downloading multi-gigabyte cloud archives.
             </p>
           </div>
         </div>
@@ -386,8 +386,8 @@ export const CastorHomePage: React.FC = () => {
                 src="/backup/title-principles.webp"
                 alt="Built on Uncompromising Principles"
                 className="castor-principles-title-img"
-                width={947}
-                height={86}
+                width={1400}
+                height={118}
               />
               <h3 className="castor-sr-only">Built on Uncompromising Principles</h3>
             </div>
@@ -414,21 +414,21 @@ export const CastorHomePage: React.FC = () => {
             <div className="castor-contrast-item">
               <div className="castor-contrast-name">🎯 Explicit Targets &amp; Multi-Destination</div>
               <div className="castor-contrast-desc">
-                Your data stays wherever it lives—no dragging projects into a special sync folder. Explicitly define what gets saved, and stream to multiple destinations simultaneously in a single pass.
+                Your data stays wherever it lives, with no dragging projects into a special sync folder. Explicitly define what gets saved, and stream to multiple destinations simultaneously in a single pass.
               </div>
             </div>
 
             <div className="castor-contrast-item">
               <div className="castor-contrast-name">🧘 You're in Control Always</div>
               <div className="castor-contrast-desc">
-                Zero background daemons eating 500 MB of RAM, indexing files during <code>git rebase</code>, or draining your battery. Backups run only when you push—or on lightweight, native system timers.
+                Zero background daemons eating 500 MB of RAM, indexing files during <code>git rebase</code>, or draining your battery. Backups run only when you push, or on lightweight native system timers.
               </div>
             </div>
 
             <div className="castor-contrast-item">
               <div className="castor-contrast-name">📦 100% Git Fidelity &amp; Clean Archives</div>
               <div className="castor-contrast-desc">
-                Preserves full commit history, local branch heads, dirty WIP edits, and active stashes (<code>refs/stash</code>) bundled together—while automatically ignoring disposable build junk (<code>node_modules</code>, <code>target/</code>).
+                Preserves full commit history, local branch heads, dirty WIP edits, and active stashes (<code>refs/stash</code>) bundled together, while automatically ignoring disposable build junk (<code>node_modules</code>, <code>target/</code>).
               </div>
             </div>
 
@@ -449,8 +449,8 @@ export const CastorHomePage: React.FC = () => {
                 src="/backup/title-opensource.webp"
                 alt="Extensible & 100% Open Source"
                 className="castor-opensource-title-img"
-                width={890}
-                height={77}
+                width={1400}
+                height={131}
               />
               <h3 className="castor-sr-only">Extensible &amp; 100% Open Source</h3>
             </div>
@@ -473,44 +473,12 @@ export const CastorHomePage: React.FC = () => {
             <div className="castor-headline-item">
               <span className="castor-headline-num">✦</span>
               <div>
-                <h4 className="castor-headline-title">100% Open Source — Review Everything</h4>
+                <h4 className="castor-headline-title">100% Open Source, Review Everything</h4>
                 <p className="castor-headline-sub">
                   MIT licensed with zero telemetry, zero analytics SDKs, and zero closed-source binaries. Inspect every line of Go code, audit our <code>age</code> (X25519) cryptographic pipeline yourself, and build directly from source.
                 </p>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Omarchy Desktop Plugin Banner */}
-        <div className="castor-omarchy-banner">
-          <div className="castor-omarchy-content">
-            <img
-              src="/backup/icon.webp"
-              alt="Castor"
-              className="castor-omarchy-icon-img"
-              width={44}
-              height={44}
-            />
-            <div className="castor-omarchy-text">
-              <div className="castor-omarchy-heading">
-                <strong className="castor-omarchy-title">Using Omarchy Linux?</strong>
-              </div>
-              <p className="castor-omarchy-desc">
-                Get live backup drift monitoring, one-click push triggers, and instant archive restoration directly from your Hyprland status bar.
-              </p>
-            </div>
-          </div>
-          <div className="castor-omarchy-action">
-            <Link to={p('/omarchy')} className="castor-btn-custom-install" aria-label="Explore Omarchy">
-              <img
-                src="/backup/btn-omarchy.webp"
-                alt="Explore Omarchy"
-                className="castor-btn-omarchy-img"
-                width={822}
-                height={322}
-              />
-            </Link>
           </div>
         </div>
       </section>
@@ -522,8 +490,8 @@ export const CastorHomePage: React.FC = () => {
               src="/backup/title-install.webp"
               alt="Install Castor in Seconds"
               className="castor-install-title-img"
-              width={898}
-              height={96}
+              width={1400}
+              height={166}
             />
             <h2 className="castor-sr-only">Install Castor in Seconds</h2>
           </div>
@@ -555,7 +523,7 @@ export const CastorHomePage: React.FC = () => {
               <div className="castor-step-num">STEP 02</div>
               <div className="castor-step-title">Register Targets</div>
               <div className="castor-step-desc">
-                Run <code>castor add ~/Work/git/my-app</code> to register repositories or folders for tracking.
+                Run <code>castor add &lt;path&gt;</code> (e.g. <code>~/projects/my-app</code>) to choose which repositories or folders to back up.
               </div>
             </div>
 

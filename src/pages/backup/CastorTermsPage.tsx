@@ -38,7 +38,7 @@ export const CastorTermsPage: React.FC = () => {
           </div>
           <h1 className="castor-article-title">Terms of Service for Castor</h1>
           <p className="castor-article-meta">
-            Effective Date: December 16, 2026 · Castor Labs ({BACKUP_ORIGIN.replace('https://', '')}) · Maintained by Olivier St-Amand
+            Effective Date: December 16, 2026 · Castor Labs ({BACKUP_ORIGIN.replace('https://', '')})
           </p>
         </header>
 
@@ -63,7 +63,7 @@ export const CastorTermsPage: React.FC = () => {
             </li>
             <li>
               <strong>
-                If you lose your private key, your encrypted archives cannot be recovered by Castor Labs, the Developer, Google, Dropbox, or any third party.
+                If you lose your private key, your encrypted archives cannot be recovered by Castor Labs, Google, Dropbox, or any third party.
               </strong>
             </li>
           </ul>
@@ -88,14 +88,14 @@ export const CastorTermsPage: React.FC = () => {
 
           <h2>6. Limitation of Liability</h2>
           <p>
-            In no event shall Castor Labs, the Developer, or contributors be liable for any direct, indirect, incidental, special, consequential, or punitive damages, including without limitation data loss, loss of profits, system failure, or hardware malfunction arising out of the use or inability to use the Software.
+            In no event shall Castor Labs or contributors be liable for any direct, indirect, incidental, special, consequential, or punitive damages, including without limitation data loss, loss of profits, system failure, or hardware malfunction arising out of the use or inability to use the Software.
           </p>
 
           <h2>7. Contact</h2>
           <p>
-            For any legal or licensing inquiries, contact Olivier St-Amand at{' '}
-            <a href="mailto:olivier@ostamand.com" style={{ color: 'var(--c-accent)' }}>
-              olivier@ostamand.com
+            For any legal or licensing inquiries, contact Castor Labs at{' '}
+            <a href="mailto:support@castorlabs.app" style={{ color: 'var(--c-accent)' }}>
+              support@castorlabs.app
             </a>
             .
           </p>

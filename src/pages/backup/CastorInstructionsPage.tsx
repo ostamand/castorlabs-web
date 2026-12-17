@@ -112,7 +112,6 @@ const ARTICLES: ArticleNav[] = [
   // Automation & Ecosystem
   { id: 'schedule', title: 'Systemd Scheduling', group: 'Automation & Ecosystem', icon: Clock },
   { id: 'decrypt-script', title: 'Standalone Restorer', group: 'Automation & Ecosystem', icon: Laptop },
-  { id: 'omarchy', title: 'Omarchy Linux Bar', group: 'Automation & Ecosystem', icon: Layers },
 ];
 
 export const CastorInstructionsPage: React.FC = () => {
@@ -130,7 +129,7 @@ export const CastorInstructionsPage: React.FC = () => {
   const docJsonLd = useMemo(() => ({
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
-    headline: `${currentArticle.title} — Castor Documentation`,
+    headline: `${currentArticle.title} · Castor Documentation`,
     description: `Setup and reference guide for ${currentArticle.title} in Castor cold-storage archiver.`,
     url: `${BACKUP_ORIGIN}/instructions?doc=${currentArticle.id}`,
     author: {
@@ -276,7 +275,13 @@ export const CastorInstructionsPage: React.FC = () => {
             <p>If you prefer installing directly with Go (1.23+):</p>
             <CodeBlock code="go install github.com/ostamand/castor/cmd/castor@latest" />
 
-            <h2>3. Three-Step Workflow</h2>
+            <h2>3. Updating Castor</h2>
+            <p>
+              Upgrade in-place anytime from GitHub Releases with automatic SHA-256 checksum verification:
+            </p>
+            <CodeBlock code="$ castor upgrade" />
+
+            <h2>4. Three-Step Workflow</h2>
             <div className="castor-step-card">
               <div className="castor-step-card-header">
                 <span className="castor-step-badge">1</span>
@@ -434,7 +439,7 @@ export const CastorInstructionsPage: React.FC = () => {
                 </tr>
                 <tr>
                   <td><strong>Google Drive</strong></td>
-                  <td>OAuth 2.0 Loopback (<code>drive.file</code>)</td>
+                  <td>OAuth 2.0 PKCE (<code>drive.file</code>)</td>
                   <td>Zero-configuration personal and Workspace storage</td>
                 </tr>
                 <tr>
