@@ -120,62 +120,67 @@ export const CastorHomePage: React.FC = () => {
       {/* Hero Section */}
       <section className="castor-hero">
         <div className="castor-container">
+          <div className="castor-hero-split">
+            <div className="castor-hero-copy">
+              <h1 className="castor-hero-title">
+                Effortless, private backups to{' '}
+                <span className="castor-hero-accent">the storage you already own.</span>
+              </h1>
 
-          <div className="castor-title-banner-wrap">
-            <img
-              src="/backup/title-banner.webp"
-              alt="Effortless, Private Backups to the Storage You Already Own"
-              className="castor-title-banner"
-              width={1024}
-              height={420}
-            />
-            <h1 className="castor-sr-only">
-              Effortless, Private Backups to the Storage You Already Own
-            </h1>
-          </div>
+              <p className="castor-hero-lead">
+                Stream encrypted backups of your projects, directories, and Git repositories directly to{' '}
+                <strong className="castor-lead-dest">Google Drive</strong>,{' '}
+                <strong className="castor-lead-dest">GCS</strong>,{' '}
+                <strong className="castor-lead-dest">Dropbox</strong>, or your{' '}
+                <strong className="castor-lead-dest">home drive</strong>—or all of them at the same time.
+              </p>
 
-          <div className="castor-hero-lead-wrap">
-            <p className="castor-hero-lead">
-              Stream encrypted backups of your projects, directories, and Git repositories directly to{' '}
-              <strong className="castor-lead-dest">Google Drive</strong>,{' '}
-              <strong className="castor-lead-dest">GCS</strong>,{' '}
-              <strong className="castor-lead-dest">Dropbox</strong>, or your{' '}
-              <strong className="castor-lead-dest">home drive</strong>—or all of them at the same time.
-            </p>
-          </div>
+              <div className="castor-hero-actions">
+                <a href="#install" className="castor-btn-custom-install" aria-label="Install Castor">
+                  <img
+                    src="/backup/btn-install.webp"
+                    alt="Install Castor"
+                    className="castor-btn-install-img"
+                    width={825}
+                    height={325}
+                  />
+                </a>
+                <Link to={p('/instructions')} className="castor-btn castor-btn-secondary castor-hero-btn-secondary">
+                  <span>Setup Instructions</span>
+                  <ArrowRight size={16} />
+                </Link>
+                <Link to={p('/faq')} className="castor-btn castor-btn-secondary castor-hero-btn-secondary">
+                  <span>FAQ</span>
+                </Link>
+              </div>
 
-          <div className="castor-hero-actions">
-            <a href="#install" className="castor-btn-custom-install" aria-label="Install Castor">
-              <img
-                src="/backup/btn-install.webp"
-                alt="Install Castor"
-                className="castor-btn-install-img"
-                width={825}
-                height={325}
-              />
-            </a>
-            <Link to={p('/instructions')} className="castor-btn castor-btn-secondary castor-hero-btn-secondary">
-              <span>Setup Instructions</span>
-              <ArrowRight size={16} />
-            </Link>
-            <Link to={p('/faq')} className="castor-btn castor-btn-secondary castor-hero-btn-secondary">
-              <span>FAQ</span>
-            </Link>
-          </div>
+              <div className="castor-hero-meta">
+                <span>Age Encrypted</span>
+                <span aria-hidden="true">·</span>
+                <span>Zero-Disk Streaming</span>
+                <span aria-hidden="true">·</span>
+                <span>100% Git Fidelity</span>
+                <span aria-hidden="true">·</span>
+                <span>MIT Open Source</span>
+              </div>
+            </div>
 
-          {/* Official 4:3 Hero Artwork Banner */}
-          <div className="castor-hero-banner-wrap">
-            <div className="castor-hero-banner">
-              <picture>
-                <source srcSet="/backup/hero.webp" type="image/webp" />
-                <img
-                  src="/backup/hero.png"
-                  alt="Castor - Sovereign Cold Storage Engine"
-                  className="castor-hero-image"
-                  width={1024}
-                  height={768}
-                />
-              </picture>
+            {/* Official 4:3 Hero Artwork Banner */}
+            <div className="castor-hero-media">
+              <div className="castor-hero-banner-wrap">
+                <div className="castor-hero-banner">
+                  <picture>
+                    <source srcSet="/backup/hero.webp" type="image/webp" />
+                    <img
+                      src="/backup/hero.png"
+                      alt="Castor - Sovereign Cold Storage Engine"
+                      className="castor-hero-image"
+                      width={1024}
+                      height={768}
+                    />
+                  </picture>
+                </div>
+              </div>
             </div>
           </div>
         </div>
