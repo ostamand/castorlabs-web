@@ -323,22 +323,16 @@
   border: 0;
 }
 
-.castor-hero-title {
-  font-size: clamp(2.05rem, 3.35vw, 2.95rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.14;
-  margin: 0 0 20px;
-  color: var(--c-text);
-  text-wrap: balance;
-}
-
-.castor-hero-accent {
-  background: linear-gradient(180deg, #ffe44d 0%, #ffa81a 55%, #ee5b0a 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 4px 16px rgba(255, 107, 0, 0.22));
+.castor-hero-title-img {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  aspect-ratio: 1080 / 366;
+  display: block;
+  object-fit: contain;
+  margin: 0 0 22px;
+  filter: drop-shadow(0 6px 20px rgba(255, 107, 0, 0.26));
+  user-select: none;
 }
 
 .castor-hero-lead {
@@ -426,6 +420,10 @@
 
   .castor-hero-copy {
     text-align: center;
+  }
+
+  .castor-hero-title-img {
+    margin: 0 auto 20px;
   }
 
   .castor-hero-lead {

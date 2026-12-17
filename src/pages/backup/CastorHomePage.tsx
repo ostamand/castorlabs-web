@@ -122,10 +122,15 @@ export const CastorHomePage: React.FC = () => {
         <div className="castor-container">
           <div className="castor-hero-split">
             <div className="castor-hero-copy">
-              <h1 className="castor-hero-title">
-                Effortless, private backups
-                <br />
-                <span className="castor-hero-accent">to the storage you already own.</span>
+              <img
+                src="/backup/title-hero.webp"
+                alt="Effortless, Private Backups to the Storage You Already Own"
+                className="castor-hero-title-img"
+                width={1080}
+                height={366}
+              />
+              <h1 className="castor-sr-only">
+                Effortless, Private Backups to the Storage You Already Own
               </h1>
 
               <p className="castor-hero-lead">
