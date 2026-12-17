@@ -126,17 +126,6 @@
   box-shadow: 0 4px 16px rgba(255, 107, 0, 0.3);
 }
 
-.castor-version-pill {
-  font-family: var(--c-font-mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 2px 8px;
-  border-radius: var(--c-radius-pill);
-  background: var(--c-accent-glow);
-  color: var(--c-accent);
-  border: 1px solid var(--c-border-accent);
-}
-
 .castor-nav {
   display: flex;
   align-items: center;

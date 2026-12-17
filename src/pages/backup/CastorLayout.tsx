@@ -48,13 +48,12 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
           <Link to={homePath} className="castor-brand">
             <img
               src="/backup/icon.webp"
-              alt="Castor"
+              alt="Castor Backup"
               className="castor-logo-img"
               width={32}
               height={32}
             />
-            <span>CASTOR</span>
-            <span className="castor-version-pill">backup</span>
+            <span>Castor Backup</span>
           </Link>
 
           <nav className="castor-nav" aria-label="Primary navigation">
@@ -178,14 +177,14 @@ export const CastorLayout: React.FC<CastorLayoutProps> = ({ children }) => {
                 width={22}
                 height={22}
               />
-              <span>Castor Archiver</span>
+              <span>Castor Backup</span>
               <span style={{ opacity: 0.4 }}>·</span>
               <span style={{ fontSize: '0.85rem', color: 'var(--c-text-muted)' }}>
                 Castor Labs
               </span>
             </div>
             <p style={{ fontSize: '0.82rem', color: 'var(--c-text-muted)' }}>
-              Effortless, encrypted developer cold storage. MIT Licensed.
+              Effortless, encrypted developer backups. MIT Licensed.
             </p>
           </div>
 

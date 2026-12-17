@@ -484,7 +484,6 @@ export const CastorHomePage: React.FC = () => {
             <div className="castor-omarchy-text">
               <div className="castor-omarchy-heading">
                 <strong className="castor-omarchy-title">Using Omarchy Linux?</strong>
-                <span className="castor-version-pill">omarchy-castor</span>
               </div>
               <p className="castor-omarchy-desc">
                 Get live backup drift monitoring, one-click push triggers, and instant archive restoration directly from your Hyprland status bar.
