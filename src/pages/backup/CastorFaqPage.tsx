@@ -171,7 +171,10 @@ export const CastorFaqPage: React.FC = () => {
                   Your sovereign <code>age</code> private key (<code>AGE-SECRET-KEY-1...</code>) is the only secret required to decrypt your archives. Castor never saves this key to disk, so store a copy safely in a password manager (1Password, Bitwarden, etc.).
                 </p>
                 <p>
-                  On a new machine, install Castor, connect your cloud destination, and run <code>castor pull</code> (providing your key via <code>-k</code>, <code>CASTOR_AGE_KEY</code>, or the interactive prompt):
+                  On a new machine, install Castor and run <code>castor init --connect</code> to link your cloud storage, discover your existing namespace, and import your encrypted vault config (obfuscation salt and target list) in one step. Then restore any project interactively with <code>castor pull</code>:
+                </p>
+                <p>
+                  <code>castor init --connect</code>
                 </p>
                 <p>
                   <code>castor pull &lt;target&gt; --to ~/Restored</code>
@@ -181,6 +184,20 @@ export const CastorFaqPage: React.FC = () => {
                 </p>
                 <p>
                   <code>age -d -i keys.txt archive.tar.zst.age | tar -I zstd -x</code>
+                </p>
+              </div>
+            ),
+          },
+          {
+            id: 'connect-new-machine',
+            question: 'How do I connect a fresh machine to an existing backup store?',
+            answer: (
+              <div>
+                <p>
+                  Run <code>castor init --connect</code> (or choose <strong>Connect to an existing backup store</strong> in <code>castor init</code>). Select your cloud provider or NAS, authenticate, and provide your Age secret key (<code>AGE-SECRET-KEY-1...</code>).
+                </p>
+                <p>
+                  Castor discovers your existing namespaces, decrypts your vault config snapshot (<code>_castor.config.toml.age</code>) in memory, and imports your obfuscation salt, exclude rules, and targets while saving <em>only</em> your public key to local <code>config.toml</code>. You can also sync config manually anytime with <code>castor config push</code> and <code>castor config pull</code>, or reveal obfuscated vault names without importing config using <code>castor ls --decrypt</code>.
                 </p>
               </div>
             ),

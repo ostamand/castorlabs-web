@@ -20,6 +20,7 @@ import {
   Clock,
   Laptop,
   ChevronDown,
+  RefreshCw,
 } from 'lucide-react';
 
 interface CodeSnippetProps {
@@ -95,6 +96,7 @@ const ARTICLES: ArticleNav[] = [
   { id: 'quickstart', title: 'Quick Start & Install', group: 'Getting Started', icon: Play },
   { id: 'architecture', title: 'Core Principles', group: 'Getting Started', icon: Layers },
   { id: 'init', title: 'Onboarding & Age Keys', group: 'Getting Started', icon: Key },
+  { id: 'connect-existing', title: 'Connect an Existing Store', group: 'Getting Started', icon: RefreshCw },
 
   // Storage Providers
   { id: 'providers-overview', title: 'Providers Overview', group: 'Storage Providers', icon: Cloud },
@@ -367,9 +369,10 @@ export const CastorInstructionsPage: React.FC = () => {
 
             <h2>The Onboarding Wizard (`castor init`)</h2>
             <p>
-              Run <code>castor init</code> to start the interactive setup wizard:
+              Run <code>castor init</code> to start the interactive setup wizard. Right at the start, you can choose between creating a brand-new vault or connecting to an existing backup store (or jump straight in with <code>castor init --connect</code>):
             </p>
-            <CodeBlock code="$ castor init" />
+            <CodeBlock code={`$ castor init
+$ castor init --connect`} />
 
             <p>The wizard guides you through:</p>
             <ul>
@@ -388,11 +391,14 @@ export const CastorInstructionsPage: React.FC = () => {
               </p>
             </div>
 
-            <h2>Editing Configuration Safely</h2>
+            <h2>Editing & Syncing Configuration Safely</h2>
             <p>
-              You can inspect or safely edit your configuration at any time. Castor validates syntax and warns against accidental namespace changes or key modifications:
+              You can inspect or safely edit your configuration at any time. Castor validates syntax and warns against accidental namespace changes or key modifications. You can also manually push or pull your Age-encrypted vault config snapshot (<code>_castor.config.toml.age</code>) across machines:
             </p>
-            <CodeBlock code="$ castor config&#10;$ castor config edit" />
+            <CodeBlock code={`$ castor config
+$ castor config edit
+$ castor config push
+$ castor config pull`} />
 
             <h2>Target Name Obfuscation (Anonymous Cloud Vaults)</h2>
             <p>
@@ -406,6 +412,86 @@ export const CastorInstructionsPage: React.FC = () => {
               You can toggle obfuscation globally in <code>config.toml</code> under <code>[security]</code>:
             </p>
             <CodeBlock code="[security]&#10;encrypt = true&#10;obfuscate = true   # default: true when encryption is enabled" />
+          </article>
+        )}
+
+        {/* ------------------------------------------------------------------ */}
+        {/* ARTICLE: Connect an Existing Store */}
+        {/* ------------------------------------------------------------------ */}
+        {activeDocId === 'connect-existing' && (
+          <article className="castor-content">
+            <div className="castor-pill" style={{ marginBottom: '12px' }}>
+              <span>Getting Started</span>
+            </div>
+            <h1 className="castor-article-title">Connect a Fresh Machine to an Existing Store</h1>
+            <p className="castor-article-meta">
+              Move to a new laptop, rebuild after a disk failure, or restore archives on another workstation using only your Age secret key and cloud login.
+            </p>
+
+            <h2>How Encrypted Vault Config Sync Works</h2>
+            <p>
+              Every time you run <code>castor push</code>, Castor automatically encrypts a sanitized snapshot of your <code>config.toml</code> with your Age public key and stores it inside your namespace as <code>&lt;namespace&gt;/_castor.config.toml.age</code>.
+            </p>
+            <ul>
+              <li><strong>Zero-Knowledge by Design:</strong> Your Age secret key is never written to disk and never uploaded. Machine-local credential paths (such as <code>age_private_key_file</code> and GCS <code>credentials_file</code>) are stripped automatically.</li>
+              <li><strong>Preserves Anonymous Vault Alignment:</strong> Your <code>obfuscation_salt</code>, target definitions, and exclude rules come along inside the encrypted snapshot so future pushes update the exact same vault hashes without creating duplicates.</li>
+              <li><strong>Works With Legacy Stores Too:</strong> If you are connecting to an older store that does not yet have a <code>_castor.config.toml.age</code> snapshot, Castor automatically reads your encrypted <code>.meta.json.age</code> sidecars in memory to reconstruct your target list.</li>
+            </ul>
+
+            <h2>Step 1: Run the Connect Wizard</h2>
+            <p>
+              Install Castor on the new machine and run <code>castor init --connect</code> (or pick <strong>Connect to an existing backup store</strong> in <code>castor init</code>):
+            </p>
+            <CodeBlock code={`$ curl -fsSL ${BACKUP_ORIGIN}/install.sh | bash
+$ castor init --connect`} />
+
+            <p>The guided connect flow handles everything in one pass:</p>
+            <ol style={{ paddingLeft: '20px', lineHeight: 1.8 }}>
+              <li>Select the storage provider holding your existing backups (Google Drive, Dropbox, GCS, or Local/NAS).</li>
+              <li>Paste your existing Age Secret Key (<code>AGE-SECRET-KEY-1...</code>) to auto-decrypt your vault config, or your Public Key (<code>age1...</code>). Castor stores <em>only</em> the derived public key in <code>config.toml</code>.</li>
+              <li>Authenticate via browser OAuth if connecting to Google Drive or Dropbox.</li>
+              <li>Pick from the namespaces discovered in your store (for example <code>workstation</code> or <code>laptop</code>).</li>
+              <li>Castor decrypts <code>_castor.config.toml.age</code> in memory and imports your obfuscation salt, rules, and target definitions while keeping this machine's local provider settings intact.</li>
+            </ol>
+
+            <h2>Step 2: Browse, Verify, and Restore</h2>
+            <p>Once connected, you can immediately inspect and restore projects by their real human names:</p>
+            <CodeBlock
+              code={`# List remote archives (pass --decrypt to reveal names for any vault hashes not in local config)
+$ castor ls --decrypt
+
+# Open the interactive fuzzy-search picker to restore a project
+$ castor pull
+
+# Or restore a specific project directly into a folder
+$ castor pull my-app --to ~/Work
+
+# Verify decryptability and SHA-256 integrity across the store in memory
+$ castor verify`}
+            />
+
+            <h2>Manual Vault Config Sync (`castor config push / pull`)</h2>
+            <p>
+              If you add or rename targets on one workstation and want to sync those definitions to another machine, use the explicit config sync commands anytime:
+            </p>
+            <CodeBlock
+              code={`# Upload the latest encrypted config snapshot from your primary machine
+$ castor config push
+
+# Pull and merge the encrypted vault config onto another machine
+$ castor config pull
+$ castor config pull -s workstation -k AGE-SECRET-KEY-1...`}
+            />
+
+            <div className="castor-callout">
+              <div className="castor-callout-header">
+                <Shield size={20} />
+                <span>Secret Key Safety Guarantee</span>
+              </div>
+              <p className="castor-callout-text">
+                When you paste your <code>AGE-SECRET-KEY-1...</code> during <code>castor init --connect</code> or <code>castor config pull</code>, it is held strictly in RAM for decryption and discarded as soon as the command finishes. Only your public key (<code>age1...</code>) is saved to <code>~/.config/castor/config.toml</code>.
+              </p>
+            </div>
           </article>
         )}
 
@@ -867,10 +953,22 @@ $ castor rm my-app --purge`} />
             </p>
 
             <h2>Interactive Restore Picker</h2>
-            <p>Launch the interactive restore browser:</p>
+            <p>
+              Launch the interactive restore browser. If the store contains obfuscated vault archives not listed in your local <code>config.toml</code>, Castor can unlock their encrypted sidecar manifests in memory to show real project names, original paths, and Git branches:
+            </p>
             <CodeBlock code="$ castor pull" />
 
+            <h2>Revealing Vault Names (`castor ls --decrypt`)</h2>
+            <p>
+              On a fresh machine or when browsing another namespace, pass <code>--decrypt</code> to reveal human-readable target names for anonymous <code>vault/&lt;hash&gt;</code> entries:
+            </p>
+            <CodeBlock code={`$ castor ls --decrypt
+$ castor ls --all-namespaces --decrypt`} />
+
             <h2>Restoring to a Specific Path</h2>
+            <p>
+              You can restore by human target name or by vault hash. Even on a fresh install with empty local targets, Castor reads the decrypted sidecar manifest so your archive unpacks into its real project folder name (e.g. <code>~/RestoredProjects/my-app</code>) rather than a hash:
+            </p>
             <CodeBlock code="$ castor pull my-app --to ~/RestoredProjects" />
 
             <h2>Plucking a Single File (`castor cat`)</h2>
@@ -896,7 +994,7 @@ $ castor rm my-app --purge`} />
 
             <h2>Verifying Integrity (`castor verify`)</h2>
             <p>
-              Streams remote cloud archives directly down into memory, decrypts with your Age key, and verifies the SHA-256 hash and tar header structure:
+              Streams remote cloud archives directly down into memory, decrypts with your Age key, and verifies the SHA-256 hash and tar header structure. On a fresh machine with no local targets configured yet, <code>castor verify</code> automatically discovers and verifies all archives in the active namespace:
             </p>
             <CodeBlock code="$ castor verify" />
 
