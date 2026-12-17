@@ -105,7 +105,7 @@ export const CastorPrivacyPage: React.FC = () => {
               <strong>Purpose:</strong> Used solely to upload, list, read, verify, and delete encrypted backup archives inside Castor&apos;s sandboxed Dropbox App Folder (<code>/Apps/Castor Archiver/</code>).
             </li>
             <li>
-              <strong>Scope of Access:</strong> Castor uses Dropbox&apos;s isolated <strong>App Folder</strong> permission model with OAuth 2.0 PKCE (<code>files.content.write</code>, <code>files.content.read</code>, <code>files.metadata.read</code>, <code>files.metadata.write</code>). Castor cannot view or access any other files or folders in your Dropbox account.
+              <strong>Scope of Access:</strong> Castor uses Dropbox&apos;s isolated <strong>App Folder</strong> permission model with OAuth 2.0 PKCE (<code>files.content.write</code>, <code>files.content.read</code>, <code>account_info.read</code>). Castor cannot view or access any other files or folders in your Dropbox account.
             </li>
             <li>
               <strong>Client-Side Encryption:</strong> All data uploaded to Dropbox is encrypted locally with <code>age</code> before leaving your machine.
@@ -149,13 +149,10 @@ export const CastorPrivacyPage: React.FC = () => {
 
           <h2>6. Your Age Encryption Keys</h2>
           <p>
-            Castor uses the <code>age</code> encryption standard (X25519) for zero-knowledge privacy. Your private key is stored locally at:
+            Castor uses the <code>age</code> encryption standard (X25519) for zero-knowledge privacy. During <code>castor init</code>, Castor saves <strong>only your public key</strong> (<code>age1...</code>) in <code>~/.config/castor/config.toml</code> so automated backups can encrypt without needing your private key.
           </p>
-          <pre>
-            <code>~/.config/castor/keys.txt</code>
-          </pre>
           <p>
-            Your private key never leaves your computer. Neither Castor Labs, Google, Dropbox, nor any cloud provider has access to your private key or can decrypt your backups.
+            <strong>Castor never writes your private key (<code>AGE-SECRET-KEY-1...</code>) to disk.</strong> Your private key stays strictly under your sovereign custody (for example, in your password manager) and is provided only when decrypting via <code>-k</code>, <code>CASTOR_AGE_KEY</code>, or an interactive prompt. Neither Castor Labs, Google, Dropbox, nor any cloud provider has access to your private key or can decrypt your backups.
           </p>
 
           <h2>7. Data Retention and Account Revocation</h2>

@@ -59,7 +59,7 @@ export const CastorTermsPage: React.FC = () => {
           </p>
           <ul>
             <li>
-              You are solely responsible for securely storing and backing up your private key (<code>~/.config/castor/keys.txt</code>).
+              You are solely responsible for securely storing and backing up your private Age key (<code>AGE-SECRET-KEY-1...</code>), as Castor never writes your private key to disk.
             </li>
             <li>
               <strong>

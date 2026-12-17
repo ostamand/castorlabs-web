@@ -305,10 +305,10 @@ export const CastorHomePage: React.FC = () => {
             <div className="castor-code-pill">
               <div>
                 <span style={{ color: 'var(--c-text-muted)', marginRight: '8px', userSelect: 'none' }}>$</span>
-                <code>castor auth gdrive</code>
+                <code>castor auth login</code>
               </div>
               <button
-                onClick={() => copyCommand('castor auth gdrive', 2)}
+                onClick={() => copyCommand('castor auth login', 2)}
                 className="castor-copy-btn"
                 title="Copy command"
               >
@@ -316,7 +316,7 @@ export const CastorHomePage: React.FC = () => {
               </button>
             </div>
             <p className="castor-command-desc">
-              Back up directly to your idle Google Drive (2–5 TB), cheap GCS Archive ($0.0012/GB), or local NAS—or mirror to all of them at once with zero new subscriptions.
+              Back up directly to your idle Google Drive (2–5 TB), Dropbox App Folder, cheap GCS Archive ($0.0012/GB), or local NAS—or mirror to all of them at once with zero new subscriptions.
             </p>
           </div>
 

@@ -75,7 +75,7 @@ export const CastorFaqPage: React.FC = () => {
                   <strong>No.</strong> Castor has zero background services or daemons, consuming 0 MB RAM when idle.
                 </p>
                 <p>
-                  When automated backups are desired, Castor integrates directly with native Linux <code>systemd</code> user timers or macOS <code>launchd</code>, which wake up, execute <code>castor push</code>, and exit cleanly upon completion.
+                  On Linux, Castor integrates directly with native <code>systemd</code> user timers (<code>castor schedule enable</code>), which wake up on schedule, execute <code>castor push</code>, and exit cleanly upon completion.
                 </p>
               </div>
             ),
@@ -103,7 +103,7 @@ export const CastorFaqPage: React.FC = () => {
                   <strong>No.</strong> Everything is encrypted locally on your machine using modern <code>age</code> encryption (X25519 public key cryptography and ChaCha20-Poly1305) before a single byte leaves your computer.
                 </p>
                 <p>
-                  Cloud providers only receive opaque binary ciphertext. They cannot see file names, directory structures, or file contents. Your sovereign private key remains exclusively on your machine at <code>~/.config/castor/keys.txt</code>.
+                  Cloud providers only receive opaque binary ciphertext. They cannot see file names, directory structures, or file contents. Castor stores only your public key in <code>~/.config/castor/config.toml</code> and never writes your secret key to disk.
                 </p>
               </div>
             ),
@@ -168,16 +168,16 @@ export const CastorFaqPage: React.FC = () => {
             answer: (
               <div>
                 <p>
-                  Your sovereign <code>age</code> private key (stored at <code>~/.config/castor/keys.txt</code>) is the only secret required to decrypt your archives. We recommend securely saving a copy of your Age key in a password manager.
+                  Your sovereign <code>age</code> private key (<code>AGE-SECRET-KEY-1...</code>) is the only secret required to decrypt your archives. Castor never saves this key to disk, so store a copy safely in a password manager (1Password, Bitwarden, etc.).
                 </p>
                 <p>
-                  On a new machine, install Castor, place your private key in <code>~/.config/castor/keys.txt</code>, configure your cloud destination, and run:
+                  On a new machine, install Castor, connect your cloud destination, and run <code>castor pull</code> (providing your key via <code>-k</code>, <code>CASTOR_AGE_KEY</code>, or the interactive prompt):
                 </p>
                 <p>
                   <code>castor pull &lt;target&gt; --to ~/Restored</code>
                 </p>
                 <p>
-                  Even without Castor installed, you can decrypt any archive using standard command line tools:
+                  Even without Castor installed, you can decrypt any archive using standard command line tools (or our standalone <code>restore.sh</code> script):
                 </p>
                 <p>
                   <code>age -d -i keys.txt archive.tar.zst.age | tar -I zstd -x</code>

@@ -273,7 +273,7 @@ export const CastorInstructionsPage: React.FC = () => {
             </p>
 
             <h2>2. Compile from Source</h2>
-            <p>If you prefer installing directly with Go (1.22+):</p>
+            <p>If you prefer installing directly with Go (1.23+):</p>
             <CodeBlock code="go install github.com/ostamand/castor/cmd/castor@latest" />
 
             <h2>3. Three-Step Workflow</h2>
@@ -321,13 +321,13 @@ export const CastorInstructionsPage: React.FC = () => {
 
             <h2>1. Zero-Disk In-Memory Streaming</h2>
             <p>
-              Unlike legacy backup utilities, Castor never builds intermediary tarballs on local disk before uploading. Tar serialization, Zstandard/XZ compression, Age public-key encryption, and SHA-256 hashing occur strictly in memory in a single pipeline stream:
+              Unlike legacy backup utilities, Castor never builds intermediary tarballs on local disk before uploading. Tar serialization, Zstandard compression, Age public-key encryption, and SHA-256 hashing occur strictly in memory in a single pipeline stream:
             </p>
             <div className="castor-install-box" style={{ margin: '20px 0' }}>
-              <code>Target Files → tar → zstd (lvl 19) → age.Encrypt → io.MultiWriter(Cloud...)</code>
+              <code>Target Files → tar → zstd (lvl 19) → age.Encrypt → MultiDestinationWriter</code>
             </div>
             <p>
-              This guarantees zero SSD write wear, zero temporary disk space exhaustion, and maximum throughput.
+              This guarantees zero SSD write wear, zero temporary disk space exhaustion, and maximum throughput. Uploads also commit atomically and abort cleanly on error or size-ceiling trips so an interrupted push never overwrites your previous good archive.
             </p>
 
             <h2>2. Explicit Over Implicit</h2>
@@ -369,7 +369,7 @@ export const CastorInstructionsPage: React.FC = () => {
             <p>The wizard guides you through:</p>
             <ul>
               <li><strong>Namespace Selection:</strong> Choose a namespace (e.g. <code>workstation</code>, <code>laptop</code>) to isolate your backup archives in the cloud.</li>
-              <li><strong>Sovereign Keypair Generation:</strong> Generates an Age X25519 public/private keypair at <code>~/.config/castor/keys.txt</code> with strict <code>0600</code> permissions.</li>
+              <li><strong>Sovereign Keypair Generation:</strong> Generates an Age X25519 keypair, saves <em>only</em> your public key (<code>age1...</code>) in <code>~/.config/castor/config.toml</code>, and copies your secret key (<code>AGE-SECRET-KEY-1...</code>) to your clipboard so you can store it in your password manager. Castor <strong>never writes your secret key to disk</strong>.</li>
               <li><strong>Initial Provider Registration:</strong> Optionally select and configure your first storage destinations (Local NAS, Google Drive, Dropbox, or GCS).</li>
             </ul>
 
@@ -434,7 +434,7 @@ export const CastorInstructionsPage: React.FC = () => {
                 </tr>
                 <tr>
                   <td><strong>Google Drive</strong></td>
-                  <td>OAuth 2.0 PKCE (<code>drive.file</code>)</td>
+                  <td>OAuth 2.0 Loopback (<code>drive.file</code>)</td>
                   <td>Zero-configuration personal and Workspace storage</td>
                 </tr>
                 <tr>
@@ -500,7 +500,7 @@ $ castor provider remove local-nas`}
             <p>
               Plug in your external drive and locate its mount point (e.g. <code>/run/media/$USER/DriveName</code> on Linux or <code>/Volumes/DriveName</code> on macOS):
             </p>
-            <CodeBlock code="$ castor provider add local /run/media/ostamand/ExternalSSD/castor --name external-ssd" />
+            <CodeBlock code="$ castor provider add local /run/media/$USER/ExternalSSD/castor --name external-ssd" />
 
             <h2>3. Network Attached Storage (NAS / NFS / SMB)</h2>
             <p>
@@ -811,7 +811,11 @@ chmod 600 ~/.config/castor/gcs-key.json`}
             <CodeBlock code="$ castor mv my-app git/my-app" />
 
             <h2>Removing Targets (`castor rm`)</h2>
-            <CodeBlock code="$ castor rm my-app" />
+            <p>
+              By default, <code>castor rm</code> removes only the target entry from <code>config.toml</code> while keeping remote archives intact. Pass <code>--purge</code> to also delete the remote cloud archives across all destinations:
+            </p>
+            <CodeBlock code={`$ castor rm my-app
+$ castor rm my-app --purge`} />
           </article>
         )}
 
@@ -862,7 +866,7 @@ chmod 600 ~/.config/castor/gcs-key.json`}
             <CodeBlock code="$ castor pull" />
 
             <h2>Restoring to a Specific Path</h2>
-            <CodeBlock code="$ castor pull my-app ~/RestoredProjects/my-app" />
+            <CodeBlock code="$ castor pull my-app --to ~/RestoredProjects" />
 
             <h2>Plucking a Single File (`castor cat`)</h2>
             <p>

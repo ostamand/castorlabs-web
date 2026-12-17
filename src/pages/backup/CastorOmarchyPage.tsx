@@ -9,8 +9,8 @@ export const CastorOmarchyPage: React.FC = () => {
   const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
 
   usePageSEO({
-    title: 'Castor on Omarchy Linux · Waybar & Notification Integration',
-    description: 'Integrate Castor cold-storage archiver with Omarchy Linux. Native Waybar modules, libnotify alerts, and systemd automation.',
+    title: 'Castor on Omarchy Linux · Quickshell Status Bar Integration',
+    description: 'Integrate Castor cold-storage archiver with Omarchy Linux. Native Quickshell bar widget, desktop notifications, and systemd timer inspection.',
     canonicalUrl: `${BACKUP_ORIGIN}/omarchy`,
   });
 
@@ -79,7 +79,7 @@ export const CastorOmarchyPage: React.FC = () => {
               </div>
             </div>
             <p style={{ color: 'var(--c-text-secondary)', fontSize: '0.94rem', lineHeight: 1.6, margin: 0 }}>
-              Monitors local repositories for backup drift against remote encrypted cloud archives (Google Cloud Storage, Google Drive, local NAS), provides one-click push and restore triggers, checks systemd timer health, and alerts on uncommitted edits directly from your Omarchy top bar.
+              Monitors local repositories for backup drift against remote encrypted cloud archives (Google Cloud Storage, Google Drive, Dropbox, and local NAS), provides one-click push and restore triggers, checks systemd timer health, and alerts on uncommitted edits directly from your Omarchy top bar.
             </p>
           </div>
 
@@ -157,9 +157,9 @@ export const CastorOmarchyPage: React.FC = () => {
               <p><span className="castor-terminal-prompt">$</span> mkdir -p ~/.config/omarchy/plugins</p>
               <p><span className="castor-terminal-prompt">$</span> ln -sfn ~/Work/git/omarchy-castor ~/.config/omarchy/plugins/castor.archiver</p>
               <br />
-              <p><span className="castor-terminal-prompt">#</span> Enable in the right section of the bar</p>
+              <p><span className="castor-terminal-prompt">#</span> Rescan and enable in the right section of the bar</p>
+              <p><span className="castor-terminal-prompt">$</span> omarchy-shell shell rescanPlugins</p>
               <p><span className="castor-terminal-prompt">$</span> omarchy plugin enable castor.archiver --section right</p>
-              <p><span className="castor-terminal-prompt">$</span> omarchy-restart-shell</p>
             </div>
           </div>
 
@@ -218,6 +218,8 @@ export const CastorOmarchyPage: React.FC = () => {
 
           <div className="castor-terminal">
             <div className="castor-terminal-content">
+              <p><span className="castor-terminal-prompt">$</span> omarchy-shell shell toggle castor.archiver</p>
+              <br />
               <p><span className="castor-terminal-prompt">$</span> omarchy-shell castor.archiver status</p>
               <p style={{ color: 'var(--c-text-muted)' }}>synced · 8 targets · next run in 4h</p>
               <br />
