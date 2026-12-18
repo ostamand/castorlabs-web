@@ -21,7 +21,9 @@ import {
   Laptop,
   ChevronDown,
   RefreshCw,
+  Sparkles,
 } from 'lucide-react';
+import { AGENT_GUIDE_PATH, AGENT_SETUP_PROMPT } from './agentPrompt';
 
 interface CodeSnippetProps {
   code: string;
@@ -120,8 +122,16 @@ export const CastorInstructionsPage: React.FC = () => {
   const p = useBackupPath();
   const [searchParams, setSearchParams] = useSearchParams();
   const activeDocId = searchParams.get('doc') || 'quickstart';
+  const [installTab, setInstallTab] = useState<'terminal' | 'agent'>('terminal');
+  const [copiedAgentPrompt, setCopiedAgentPrompt] = useState(false);
   const [gcsTab, setGcsTab] = useState<'cli' | 'console'>('cli');
   const [mobileDocsOpen, setMobileDocsOpen] = useState(false);
+
+  const copyAgentPrompt = () => {
+    navigator.clipboard.writeText(AGENT_SETUP_PROMPT);
+    setCopiedAgentPrompt(true);
+    setTimeout(() => setCopiedAgentPrompt(false), 2000);
+  };
 
   const currentIndex = ARTICLES.findIndex((a) => a.id === activeDocId);
   const currentArticle = ARTICLES[currentIndex] || ARTICLES[0];
@@ -266,12 +276,71 @@ export const CastorInstructionsPage: React.FC = () => {
 
             <h2>1. Fast Automated Installation</h2>
             <p>
-              Castor compiles down to a single standalone static Go binary with zero external runtime dependencies. Run the official installer:
+              Castor compiles down to a single standalone static Go binary with zero external runtime dependencies. Install it directly from your terminal, or paste the prompt into your coding agent for guided setup:
             </p>
-            <CodeBlock code={`curl -fsSL ${BACKUP_ORIGIN}/install.sh | bash`} />
-            <p>
-              This installs <code>castor</code> directly to <code>~/.local/bin/castor</code>. Make sure <code>~/.local/bin</code> is in your <code>$PATH</code>.
-            </p>
+
+            <div className="castor-tabs" role="tablist" aria-label="Installation method" style={{ margin: '12px 0 18px' }}>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={installTab === 'terminal'}
+                className={`castor-tab-btn ${installTab === 'terminal' ? 'active' : ''}`}
+                onClick={() => setInstallTab('terminal')}
+              >
+                <Terminal size={14} />
+                <span>Terminal</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={installTab === 'agent'}
+                className={`castor-tab-btn ${installTab === 'agent' ? 'active' : ''}`}
+                onClick={() => setInstallTab('agent')}
+              >
+                <Sparkles size={14} />
+                <span>AI Agent</span>
+              </button>
+            </div>
+
+            {installTab === 'terminal' ? (
+              <>
+                <CodeBlock code={`curl -fsSL ${BACKUP_ORIGIN}/install.sh | bash`} />
+                <p>
+                  This installs <code>castor</code> directly to <code>~/.local/bin/castor</code>. Make sure <code>~/.local/bin</code> is in your <code>$PATH</code>.
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="castor-agent-box castor-agent-box--wide">
+                  <p className="castor-agent-prompt-text">{AGENT_SETUP_PROMPT}</p>
+                  <button
+                    type="button"
+                    onClick={copyAgentPrompt}
+                    className="castor-agent-copy-btn"
+                    title="Copy agent prompt"
+                  >
+                    {copiedAgentPrompt ? <Check size={14} color="#34d399" /> : <Copy size={14} />}
+                    <span>{copiedAgentPrompt ? 'Copied' : 'Copy prompt'}</span>
+                  </button>
+                </div>
+                <div className="castor-agent-meta castor-agent-meta--left">
+                  <span>Paste into Claude Code, Codex, Cursor, Antigravity, or any coding agent</span>
+                  <span aria-hidden="true">·</span>
+                  <a
+                    href={AGENT_GUIDE_PATH}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="castor-agent-guide-link"
+                  >
+                    <span>Read agent.md</span>
+                    <ExternalLink size={12} />
+                  </a>
+                </div>
+                <p>
+                  The guide instructs your agent to confirm before modifying your machine, hand off <code>castor init</code> to your own terminal so your <code>AGE-SECRET-KEY-1...</code> never enters chat context, and preview targets with <code>--dry-run</code> before adding them.
+                </p>
+              </>
+            )}
 
             <h2>2. Compile from Source</h2>
             <p>If you prefer installing directly with Go (1.23+):</p>

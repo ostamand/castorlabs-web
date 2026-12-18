@@ -3,10 +3,14 @@ import { Link } from 'react-router-dom';
 import {
   Copy,
   Check,
-  ArrowRight
+  ArrowRight,
+  Terminal,
+  Sparkles,
+  ExternalLink,
 } from 'lucide-react';
 import { usePageSEO } from '../../hooks/usePageSEO';
 import { BACKUP_ORIGIN, useBackupPath } from '../../lib/routing';
+import { AGENT_GUIDE_PATH, AGENT_SETUP_PROMPT } from './agentPrompt';
 
 type DemoTab = 'onboard' | 'cat' | 'scan' | 'schedule';
 
@@ -66,7 +70,9 @@ const DEMOS: DemoItem[] = [
 
 export const CastorHomePage: React.FC = () => {
   const p = useBackupPath();
+  const [installMode, setInstallMode] = useState<'terminal' | 'agent'>('terminal');
   const [copied, setCopied] = useState(false);
+  const [copiedAgent, setCopiedAgent] = useState(false);
   const [copiedCmdIndex, setCopiedCmdIndex] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<DemoTab>('onboard');
   const installCmd = `curl -fsSL ${BACKUP_ORIGIN}/install.sh | bash`;
@@ -107,6 +113,12 @@ export const CastorHomePage: React.FC = () => {
     navigator.clipboard.writeText(installCmd);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  const copyAgentPrompt = () => {
+    navigator.clipboard.writeText(AGENT_SETUP_PROMPT);
+    setCopiedAgent(true);
+    setTimeout(() => setCopiedAgent(false), 2000);
   };
 
   const copyCommand = (cmd: string, idx: number) => {
@@ -496,45 +508,130 @@ export const CastorHomePage: React.FC = () => {
             <h2 className="castor-sr-only">Install Castor in Seconds</h2>
           </div>
           <p className="castor-install-subtitle">
-            Single static Go binary for Linux and macOS. Installs to <code>~/.local/bin/castor</code> with zero root privileges required.
+            Single static Go binary for Linux and macOS. Install straight from your terminal, or let your coding agent walk you through setup.
           </p>
 
-          <div className="castor-install-box">
-            <code>{installCmd}</code>
-            <button
-              onClick={copyInstall}
-              className="castor-copy-btn"
-              title="Copy install command"
-            >
-              {copied ? <Check size={16} color="#34d399" /> : <Copy size={16} />}
-            </button>
-          </div>
-
-          <div className="castor-steps">
-            <div>
-              <div className="castor-step-num">STEP 01</div>
-              <div className="castor-step-title">Initialize Storage</div>
-              <div className="castor-step-desc">
-                Run <code>castor init</code> to generate your sovereign age encryption keypair and default configuration.
-              </div>
-            </div>
-
-            <div>
-              <div className="castor-step-num">STEP 02</div>
-              <div className="castor-step-title">Register Targets</div>
-              <div className="castor-step-desc">
-                Run <code>castor add &lt;path&gt;</code> (e.g. <code>~/projects/my-app</code>) to choose which repositories or folders to back up.
-              </div>
-            </div>
-
-            <div>
-              <div className="castor-step-num">STEP 03</div>
-              <div className="castor-step-title">Push & Stream</div>
-              <div className="castor-step-desc">
-                Run <code>castor push</code> to stream encrypted archives directly to your cloud destinations.
-              </div>
+          <div className="castor-install-tabs-wrap">
+            <div className="castor-tabs" role="tablist" aria-label="Installation method">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={installMode === 'terminal'}
+                className={`castor-tab-btn ${installMode === 'terminal' ? 'active' : ''}`}
+                onClick={() => setInstallMode('terminal')}
+              >
+                <Terminal size={14} />
+                <span>Terminal</span>
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={installMode === 'agent'}
+                className={`castor-tab-btn ${installMode === 'agent' ? 'active' : ''}`}
+                onClick={() => setInstallMode('agent')}
+              >
+                <Sparkles size={14} />
+                <span>AI Agent</span>
+              </button>
             </div>
           </div>
+
+          {installMode === 'terminal' ? (
+            <>
+              <div className="castor-install-box">
+                <code>{installCmd}</code>
+                <button
+                  type="button"
+                  onClick={copyInstall}
+                  className="castor-copy-btn"
+                  title="Copy install command"
+                >
+                  {copied ? <Check size={16} color="#34d399" /> : <Copy size={16} />}
+                </button>
+              </div>
+
+              <div className="castor-steps">
+                <div>
+                  <div className="castor-step-num">STEP 01</div>
+                  <div className="castor-step-title">Initialize Storage</div>
+                  <div className="castor-step-desc">
+                    Run <code>castor init</code> to generate your sovereign age encryption keypair and default configuration.
+                  </div>
+                </div>
+
+                <div>
+                  <div className="castor-step-num">STEP 02</div>
+                  <div className="castor-step-title">Register Targets</div>
+                  <div className="castor-step-desc">
+                    Run <code>castor add &lt;path&gt;</code> (e.g. <code>~/projects/my-app</code>) to choose which repositories or folders to back up.
+                  </div>
+                </div>
+
+                <div>
+                  <div className="castor-step-num">STEP 03</div>
+                  <div className="castor-step-title">Push &amp; Stream</div>
+                  <div className="castor-step-desc">
+                    Run <code>castor push</code> to stream encrypted archives directly to your cloud destinations.
+                  </div>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="castor-agent-box">
+                <p className="castor-agent-prompt-text">{AGENT_SETUP_PROMPT}</p>
+                <button
+                  type="button"
+                  onClick={copyAgentPrompt}
+                  className="castor-agent-copy-btn"
+                  title="Copy agent prompt"
+                >
+                  {copiedAgent ? <Check size={14} color="#34d399" /> : <Copy size={14} />}
+                  <span>{copiedAgent ? 'Copied' : 'Copy prompt'}</span>
+                </button>
+              </div>
+
+              <div className="castor-agent-meta">
+                <span>Paste into Claude Code, Codex, Cursor, Antigravity, or any coding agent</span>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={AGENT_GUIDE_PATH}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="castor-agent-guide-link"
+                >
+                  <span>Read agent.md</span>
+                  <ExternalLink size={12} />
+                </a>
+              </div>
+
+              <div className="castor-steps">
+                <div>
+                  <div className="castor-step-num">STEP 01</div>
+                  <div className="castor-step-title">Install &amp; Verify</div>
+                  <div className="castor-step-desc">
+                    Your agent checks your OS, asks before running <code>install.sh</code>, and verifies the binary with <code>castor doctor</code>.
+                  </div>
+                </div>
+
+                <div>
+                  <div className="castor-step-num">STEP 02</div>
+                  <div className="castor-step-title">Keep Keys Out of Chat</div>
+                  <div className="castor-step-desc">
+                    Your agent hands off <code>castor init</code> to your own terminal so your <code>AGE-SECRET-KEY</code> never enters LLM context.
+                  </div>
+                </div>
+
+                <div>
+                  <div className="castor-step-num">STEP 03</div>
+                  <div className="castor-step-title">Connect, Scan &amp; Push</div>
+                  <div className="castor-step-desc">
+                    Guided provider setup, <code>--dry-run</code> folder previews before adding targets, and optional daily scheduling.
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
 
           <div style={{ marginTop: '36px', display: 'flex', justifyContent: 'center' }}>
             <Link to={p('/instructions')} className="castor-btn-custom-install" aria-label="View Instructions">

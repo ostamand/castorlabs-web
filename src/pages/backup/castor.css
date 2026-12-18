@@ -1331,6 +1331,119 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
+/* Terminal / AI Agent Install Mode Toggle */
+.castor-install-tabs-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.castor-install-tabs-wrap .castor-tabs {
+  margin: 0;
+}
+
+.castor-agent-box {
+  max-width: 680px;
+  width: 100%;
+  margin: 18px auto 12px;
+  background: #090b0d;
+  border: 1px solid var(--c-border-accent);
+  border-radius: var(--c-radius-md);
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  box-shadow: 0 8px 28px -12px rgba(255, 107, 0, 0.22);
+}
+
+.castor-agent-box--wide {
+  max-width: 100%;
+  margin: 0 0 12px;
+}
+
+.castor-agent-prompt-text {
+  font-family: var(--c-font-mono);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: #f3f4f6;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  word-break: break-word;
+  user-select: all;
+}
+
+.castor-agent-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border-radius: var(--c-radius-sm);
+  border: 1px solid var(--c-border);
+  background: var(--c-surface-elevated);
+  color: var(--c-text);
+  font-family: var(--c-font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background 150ms ease;
+}
+
+.castor-agent-copy-btn:hover {
+  border-color: var(--c-border-accent);
+  color: var(--c-accent);
+}
+
+.castor-agent-meta {
+  max-width: 680px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: 0.82rem;
+  color: var(--c-text-muted);
+}
+
+.castor-agent-meta--left {
+  max-width: 100%;
+  justify-content: flex-start;
+  margin: 0 0 20px;
+}
+
+.castor-agent-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--c-font-mono);
+  font-size: 0.78rem;
+  color: var(--c-accent);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.castor-agent-guide-link:hover {
+  color: var(--c-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .castor-agent-box {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .castor-agent-copy-btn {
+    align-self: flex-end;
+  }
+}
+
 /* Steps list */
 .castor-steps {
   display: grid;

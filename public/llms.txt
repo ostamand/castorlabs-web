@@ -1,0 +1,26 @@
+# Castor Backup
+
+> Fast, private, zero-disk encrypted backup CLI for developers. Streams Age-encrypted, Zstandard-compressed archives of Git repositories (with full history, branches, stashes, and WIP edits) and directories simultaneously to Google Drive, Dropbox, Google Cloud Storage, or local/NAS drives. MIT licensed.
+
+## AI Agent Onboarding
+
+- [AI Agent Setup Guide](https://backup.castorlabs.app/agent.md): Step-by-step non-interactive setup instructions for coding agents, including strict Age secret key safety rules.
+- [Installer Script](https://backup.castorlabs.app/install.sh): Official Linux/macOS installer with SHA-256 release verification.
+- [Standalone Restorer](https://backup.castorlabs.app/restore.sh): Zero-dependency CLI-free bash script to decrypt and reconstitute Castor archives.
+
+## Documentation
+
+- [Quick Start & Installation](https://backup.castorlabs.app/instructions?doc=quickstart): Install the binary and run your first backup.
+- [Core Principles](https://backup.castorlabs.app/instructions?doc=architecture): Zero-disk streaming, explicit targets, namespaces, and 100% Git fidelity.
+- [Vault Onboarding & Age Keys](https://backup.castorlabs.app/instructions?doc=init): Keypair generation, config sync, and HMAC-SHA256 anonymous cloud vaults.
+- [Connect an Existing Store](https://backup.castorlabs.app/instructions?doc=connect-existing): Connect a fresh machine using encrypted config snapshots (`_castor.config.toml.age`).
+- [Storage Providers](https://backup.castorlabs.app/instructions?doc=providers-overview): Local/NAS, Google Drive (`drive.file`), Dropbox (App Folder), and Google Cloud Storage (dedicated Service Account).
+- [Managing Targets](https://backup.castorlabs.app/instructions?doc=targets): Adding, scanning, renaming, and removing targets.
+- [Streaming Backups & Recovery](https://backup.castorlabs.app/instructions?doc=backup): `castor push`, `castor pull`, `castor cat`, `castor verify`, and `castor doctor`.
+- [Systemd Scheduling](https://backup.castorlabs.app/instructions?doc=schedule): Automated daily backups via native Linux systemd user timers.
+
+## Source & Agent Skills
+
+- [GitHub Repository](https://github.com/ostamand/castor): Go source code, releases, and issue tracker.
+- [castor-cli Skill](https://raw.githubusercontent.com/ostamand/castor/main/skills/castor-cli/SKILL.md): Full CLI operations reference for AI agents.
+- [castor-customizer Skill](https://raw.githubusercontent.com/ostamand/castor/main/skills/castor-customizer/SKILL.md): Configuration (`config.toml`) and customization reference for AI agents.
