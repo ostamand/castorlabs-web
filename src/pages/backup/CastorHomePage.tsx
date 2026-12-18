@@ -5,7 +5,7 @@ import {
   Check,
   ArrowRight,
   Terminal,
-  Sparkles,
+  Bot,
   ExternalLink,
 } from 'lucide-react';
 import { usePageSEO } from '../../hooks/usePageSEO';
@@ -530,7 +530,7 @@ export const CastorHomePage: React.FC = () => {
                 className={`castor-tab-btn ${installMode === 'agent' ? 'active' : ''}`}
                 onClick={() => setInstallMode('agent')}
               >
-                <Sparkles size={14} />
+                <Bot size={14} />
                 <span>AI Agent</span>
               </button>
             </div>

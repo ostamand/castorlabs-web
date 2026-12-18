@@ -21,7 +21,7 @@ import {
   Laptop,
   ChevronDown,
   RefreshCw,
-  Sparkles,
+  Bot,
 } from 'lucide-react';
 import { AGENT_GUIDE_PATH, AGENT_SETUP_PROMPT } from './agentPrompt';
 
@@ -297,7 +297,7 @@ export const CastorInstructionsPage: React.FC = () => {
                 className={`castor-tab-btn ${installTab === 'agent' ? 'active' : ''}`}
                 onClick={() => setInstallTab('agent')}
               >
-                <Sparkles size={14} />
+                <Bot size={14} />
                 <span>AI Agent</span>
               </button>
             </div>
