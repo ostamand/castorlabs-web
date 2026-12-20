@@ -503,7 +503,7 @@ export const CastorHomePage: React.FC = () => {
               alt="Install Castor in Seconds"
               className="castor-install-title-img"
               width={1400}
-              height={166}
+              height={142}
             />
             <h2 className="castor-sr-only">Install Castor in Seconds</h2>
           </div>
